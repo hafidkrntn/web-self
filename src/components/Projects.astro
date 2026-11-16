@@ -28,22 +28,25 @@ const projects = [
   {
     id: "erp",
     title: "ERP Platform",
-    subtitle: "Purchasing, Sales, Inventory, Finance, and Reporting",
+    subtitle: "Pharma Distribution ERP — Purchasing, Sales, Inventory, Finance, and Reporting",
     type: "web",
     image: "/images/projects/erp.webp",
     role: "Software Engineer / Technical Lead — Frontend, Backend, Database, Infrastructure, Deployment, Architecture",
     problem:
-      "The company required an integrated platform to streamline business processes, reduce manual work, and improve operational efficiency across multiple departments including purchasing, sales, inventory, warehouse management, distribution, finance, and reporting.",
+      "The company ran its core operations manually on a single Windows server. Sales, purchasing, inventory, warehouse, finance, and reporting were slow, error-prone, and hard to scale, with no CI/CD and data stored in SQL Server on Windows.",
     solution:
-      "Built modular REST APIs using Go with PostgreSQL, Docker, Redis, and Linux. Focused on maintainability, performance optimization, clean database design, and scalable architecture.",
+      "I initiated the project and delivered it in two stages: first I introduced Jenkins CI/CD on the existing Windows server to replace manual deployments, then I drove the migration to Linux with Docker, PostgreSQL, Redis, MinIO, and Nginx. The backend became Go microservices and the frontend a Next.js monorepo with a multi-zone dashboard.",
     highlights: [
-      "Modular REST API architecture with Go and PostgreSQL",
-      "Containerized deployment with Docker and Redis",
-      "Performance optimization through clean database design",
+      "Go microservices with a consistent module pattern and interface-based cross-service communication",
+      "Next.js monorepo (pnpm + Turborepo) with four apps and a multi-zone dashboard",
+      "Database migration from SQL Server to PostgreSQL, including schema redesign and data migration",
+      "Infrastructure migration from Windows Server/IIS to Linux, Docker, and Nginx",
+      "Jenkins CI/CD pipelines with in-app database migrations and staging/production deploys",
+      "Business modules: sales, purchasing, inventory, warehouse, finance, billing, invoicing, and reporting",
     ],
-    stack: ["Go", "PostgreSQL", "Docker", "Redis", "Linux"],
+    stack: ["Go", "Gin", "PostgreSQL", "Redis", "MinIO", "Docker", "Linux", "Nginx", "Jenkins", "Next.js", "TypeScript", "Mantine UI"],
     outcome:
-      "Improved application performance, standardized development practices, and built a maintainable system that supports long-term business growth.",
+      "Replaced manual processes with one integrated platform across departments, serving 100+ users. Sales and collections grew from IDR 20M to IDR 60M in the first year after launch.",
     link: null,
     demo: null,
   },
