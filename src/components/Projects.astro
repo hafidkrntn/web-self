@@ -96,6 +96,61 @@ const projects = [
     demo: "https://www.tokomasroma.com/",
   },
 ];
+
+const labs = [
+  {
+    title: "Debezium Manager",
+    status: "Open source · MVP",
+    problem:
+      "Running Debezium means hand-writing large Kafka Connect JSON payloads, remembering database-specific prerequisites, and decoding Java stack traces when a task fails.",
+    solution:
+      "A self-hosted control plane on top of existing Kafka Connect: a guided flow to connect, check prerequisites, explore schemas, review the generated config, and deploy connectors.",
+    highlights: [
+      "Go API sits between the React UI and Kafka Connect, so admin endpoints and credentials never reach the browser",
+      "Prerequisite checks with explicit PASS / WARNING / FAIL / UNKNOWN results",
+      "Connector lifecycle management based on real task status, not HTTP 200",
+      "Database adapters for SQL Server and PostgreSQL; refuses to start without an encryption key",
+    ],
+    stack: ["Go", "React", "SQLite", "Kafka Connect", "Debezium", "Docker"],
+    outcome: "MVP with SQL Server and PostgreSQL connectors; MySQL, MongoDB, and Oracle are planned.",
+    link: "https://github.com/hafidkrntn/debezium-manager",
+  },
+  {
+    title: "TaskFlow",
+    status: "Open source · MVP",
+    problem:
+      "Background jobs must survive worker crashes, retries, and duplicate submissions without losing or double-running work.",
+    solution:
+      "A distributed task queue in Go built directly on Redis Streams, implementing the queue mechanics itself instead of using Asynq, Machinery, or River.",
+    highlights: [
+      "At-least-once delivery with heartbeat-guarded reclaim of jobs from crashed workers",
+      "High / default / low priorities with a starvation guard",
+      "Full-jitter exponential backoff, dead-letter stream, and replay endpoint",
+      "Idempotent submission and atomic multi-step updates via Lua scripts",
+      "Chaos test that kills a worker mid-job and asserts the job still completes",
+    ],
+    stack: ["Go", "Redis Streams", "Lua", "Prometheus", "Docker"],
+    outcome: "Runs locally with Docker Compose (API + three workers) and exposes Prometheus metrics per process.",
+    link: "https://github.com/hafidkrntn/task-flow",
+  },
+  {
+    title: "StressKit",
+    status: "Open source · MVP",
+    problem:
+      "Load tests often report misleading latency numbers and are hard to use as a pass/fail gate in CI.",
+    solution:
+      "A load- and stress-testing toolkit: describe traffic scenarios in YAML and run them against HTTP and WebSocket endpoints as a single binary or Go library.",
+    highlights: [
+      "HTTP/1.1, HTTP/2, and WebSocket support, including pub/sub fan-out tests",
+      "Open and closed load models with ramp stages and a guard against coordinated omission",
+      "HDR-histogram latency percentiles with thresholds that set the CI exit code",
+      "Refuses non-local targets unless the user confirms ownership",
+    ],
+    stack: ["Go", "HTTP/2", "WebSocket", "YAML"],
+    outcome: "Produces JSON, CSV, and self-contained HTML reports that can gate a CI pipeline.",
+    link: "https://github.com/hafidkrntn/stress-kit",
+  },
+];
 ---
 
 <section id="work" class="projects-section fade-in">
@@ -186,6 +241,54 @@ const projects = [
         </div>
       </article>
     ))}
+  </div>
+</section>
+
+<section id="labs" class="projects-section labs-section fade-in">
+  <div class="projects-inner">
+    <h2 class="label projects-label">Open Source &amp; Labs</h2>
+    <p class="section-desc">Repository-only projects. Source code is public; no hosted demo.</p>
+    <div class="rule"></div>
+    <div class="labs-grid">
+      {labs.map((lab) => (
+        <article class="lab">
+          <h3 class="project-title">{lab.title}</h3>
+          <p class="project-subtitle label">{lab.status}</p>
+          <div class="project-detail">
+            <span class="detail-label label">Problem</span>
+            <p class="detail-text">{lab.problem}</p>
+          </div>
+          <div class="project-detail">
+            <span class="detail-label label">Solution</span>
+            <p class="detail-text">{lab.solution}</p>
+          </div>
+          <div class="project-detail">
+            <span class="detail-label label">Highlights</span>
+            <ul class="detail-list">
+              {lab.highlights.map((h) => <li class="detail-item">{h}</li>)}
+            </ul>
+          </div>
+          <div class="project-detail">
+            <span class="detail-label label">Stack</span>
+            <div class="project-tags">
+              {lab.stack.map((tech) => <span class="tag">{tech}</span>)}
+            </div>
+          </div>
+          <div class="project-detail">
+            <span class="detail-label label">Outcome</span>
+            <p class="detail-text">{lab.outcome}</p>
+          </div>
+          <div class="project-actions">
+            <a href={lab.link} target="_blank" rel="noopener noreferrer" class="action-link">
+              Repository
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17L17 7M17 7H7M17 7V17"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
   </div>
 </section>
 
@@ -348,6 +451,32 @@ const projects = [
 
   .action-link:hover svg {
     transform: translate(2px, -2px);
+  }
+
+  .labs-section {
+    padding-top: 0;
+  }
+
+  .labs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+    margin-top: var(--space-8);
+  }
+
+  .lab {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lab .project-actions {
+    margin-top: auto;
+  }
+
+  @media (max-width: 1100px) {
+    .labs-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (max-width: 900px) {
